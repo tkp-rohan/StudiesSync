@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- SOLUTION STARTS HERE --- */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Make the body a flex container that arranges children vertically */
+  display: flex;
+  flex-direction: column;
+
+  /* Ensure the body is at least as tall as the browser window */
+  min-height: 100vh;
+
+  /* Set a default background color to prevent white flashes */
+  background-color: #000;
+}
+
+/* Tell the main content area to take up all available empty space */
+main {
+  flex-grow: 1;
+}
+
+/* --- SOLUTION ENDS HERE --- */
+
+/* MODIFICATION: Merged background layers */
+.merged-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+    background:
+        /* Top layer: Soft radial glow */
+        radial-gradient(circle at center, rgba(0, 191, 255, 0.08) 0%, rgba(0,0,0,0) 35%),
+        /* Bottom layer: Animated linear gradient */
+        linear-gradient(300deg, #050505, #101010, #050505, #004d99);
+    background-size: 100% 100%, 200% 200%; /* Size for each layer */
+    animation: gradient-animation 20s ease infinite;
+}
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Typography */
+.dynamic-heading {
+    font-family: 'Poppins', sans-serif; font-weight: 800; color: #F5F5F5;
+    letter-spacing: -0.02em; text-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+}
+.stagger-reveal span {
+    display: inline-block; opacity: 0; transform: translateY(20px) scale(0.9);
+    animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes reveal { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Entrance animation for card containers */
+.card-container {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.card-container.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Card-specific interactions */
+.feature-card-glow {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+.feature-card-glow:hover {
+    border-color: rgba(0, 191, 255, 0.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.feature-card-glow::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 1rem;
+    background: radial-gradient(circle at var(--mouse-x) var(--mouse-y),
+                                rgba(0, 191, 255, 0.25), transparent 40%);
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.feature-card-glow:hover::before { opacity: 1; }
+
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 1s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Funky Animated Background for Dark Mode */
+/* .dark body {
+    background-color: #000000;
+    background-image:
+        radial-gradient(at 10% 90%, hsl(210, 80%, 30%) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, hsl(280, 75%, 40%) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, hsl(180, 80%, 50%) 0px, transparent 50%);
+    animation: gradient-flow 15s ease-in-out infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+} */
+
+/* Helper classes used in the JS component */
+.perspective-1000 { perspective: 1000px; }
+.transform-style-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+
+/* Add this next to your other animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation:slideInRight 0.5s ease-out forwards;
+}
